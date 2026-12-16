@@ -5,6 +5,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{hyperref}
+\raggedbottom
 
 \hypersetup{
   colorlinks=true,
@@ -39,9 +40,9 @@
 \begin{document}
 
 \begin{abstract}
-A classical theorem of Katkova and Vishnyakova (2006), sharpening results of Hutchinson (1923), Craven and Csordas, and Dimitrov and Pe\~{n}a (2005), shows that a strictly entrywise positive ($\TP_1$) matrix $A \in \R^{p \times q}$ is strictly totally positive of order $s$ ($\TP_s$, $2 \le s \le \min(p,q)$) whenever every contiguous $2 \times 2$ cross-ratio $a_{i,j}a_{i+1,j+1}/(a_{i,j+1}a_{i+1,j})$ is at least $4\cos^2(\pi/(s+1))$ (with strict inequality when $s=2$), and this threshold is sharp. Extending this local-to-global principle to higher orders, namely finding sharp quantitative conditions involving minors of order at most $k$ forcing a strictly $\TP_{k-1}$ matrix to be strictly $\TP_s$ or $\TP$, was posed as Problem~1.65 on the AIM Problem List on Total Positivity by Charles R.~Johnson and Steven Karp.
+A classical theorem of Katkova and Vishnyakova (2006), sharpening results of Hutchinson (1923), Craven and Csordas (1998), and Dimitrov and Pe\~{n}a (2005), shows that a strictly entrywise positive ($\TP_1$) matrix $A \in \R^{p \times q}$ is totally nonnegative of order $s$ ($\TN_s$, $2 \le s \le \min(p,q)$) whenever every contiguous $2 \times 2$ cross-ratio $a_{i,j}a_{i+1,j+1}/(a_{i,j+1}a_{i+1,j})$ is at least $4\cos^2(\pi/(s+1))$, and strictly totally positive of order $s$ ($\TP_s$) under strict inequality (or non-strict inequality with constant $4$ for all orders), with sharp thresholds. Extending this local-to-global principle to higher orders, namely finding a quantitative sufficient condition involving minors of order at most $k$ forcing a strictly $\TP_{k-1}$ matrix to be strictly $\TP$ and determining the smallest threshold constant, was posed as Problem~1.65 on the AIM Problem List on Total Positivity by Charles R.~Johnson and Steven Karp.
 
-We resolve this problem completely across all orders $2 \le k \le s \le \min(p,q)$ by establishing both a sharp impossibility theorem and a sharp universal sufficiency theorem. For a strictly $\TP_{k-1}$ matrix $A$, let $M^{(r)}_{i,j} = \det A_{[i,i+r-1],[j,j+r-1]}$ denote its contiguous $r \times r$ minors and let $R^{(r)}_{i,j} = M^{(r)}_{i,j} M^{(r)}_{i+1,j+1} / (M^{(r)}_{i,j+1} M^{(r)}_{i+1,j})$ denote its contiguous $r$-minor cross-ratios (with $M^{(0)}_{i,j} = R^{(0)}_{i,j} = 1$). Consider the two-level weighted excess criterion
+We provide a sharp affirmative resolution of Problem~1.65 across all orders $2 \le k \le s \le \min(p,q)$ within the natural two-parameter family of two-level contiguous-minor cross-ratio criteria, establishing both a sharp impossibility theorem and a sharp universal sufficiency theorem. For a strictly $\TP_{k-1}$ matrix $A$, let $M^{(r)}_{i,j} = \det A_{[i,i+r-1],[j,j+r-1]}$ denote its contiguous $r \times r$ minors and let $R^{(r)}_{i,j} = M^{(r)}_{i,j} M^{(r)}_{i+1,j+1} / (M^{(r)}_{i,j+1} M^{(r)}_{i+1,j})$ denote its contiguous $r$-minor cross-ratios (with $M^{(0)}_{i,j} = R^{(0)}_{i,j} = 1$). Consider the two-level weighted excess criterion
 \[
 R^{(k-1)}_{i,j} - 1 \;\ge\; \mu\,\bigl(R^{(k-2)}_{i,j}\bigr)^{\alpha}\bigl(R^{(k-2)}_{i+1,j+1}\bigr)^{\beta}
 \qquad (1 \le i \le p-k+1,\; 1 \le j \le q-k+1)
@@ -51,21 +52,27 @@ and its multiplicative counterpart $R^{(k-1)}_{i,j} \ge \lambda (R^{(k-2)}_{i,j}
 \mu_*(s,k) \;=\; 4\cos^2\!\left(\frac{\pi}{s-k+3}\right) - 1, \qquad
 \lambda_*(s,k) \;=\; 4\cos^2\!\left(\frac{\pi}{s-k+3}\right),
 \]
-yielding the uniform dimension-free constants $\mu_* = 3$ and $\lambda_* = 4$ for all $s$ and $k$, and recovering Katkova and Vishnyakova's theorem at $k = 2$. At the boundary $s = k$, the same formula gives $\mu_*(k,k) = 0$ with strict inequality required. Sufficiency is proved by an exact gauge renormalization of the Desnanot-Jacobi octahedron recurrence paired with a Chebyshev inductive invariant, while sharpness for every $(k,s,p,q)$ is established via a $(k-2)$-fold iterated integral lift $\mathcal{L}_\varepsilon(T) = S \operatorname{diag}(1, \varepsilon T) S^T$. The algebraic induction engine and explicit integer witnesses are additionally machine-checked in Lean~4.36.0 (\texttt{Init}-only, standard axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$) and corroborated by a zero-float exact-rational and ball-arithmetic suite.
+yielding strict $\TP_s$ already under non-strict inequality for all $s \ge k+1$ (sharpening Katkova and Vishnyakova's finite-$s$ statement at $k = 2$ for $s \ge 3$), giving the uniform dimension-free constants $\mu_* = 3$ and $\lambda_* = 4$ for all $s$ and $k$, and requiring strict inequality at the boundary $s = k$ where $\mu_*(k,k) = 0$. Sufficiency is proved by an exact gauge renormalization of the Desnanot-Jacobi octahedron recurrence paired with a Chebyshev inductive invariant, while sharpness for every $(k,s,p,q)$ is established via a $(k-2)$-fold iterated integral lift $\mathcal{L}_\varepsilon(T) = S \operatorname{diag}(1, \varepsilon T) S^T$. The algebraic induction engine is formally verified over an abstract linearly ordered field \texttt{OrderedField} (directly instantiating $\R$ at the irrational constants $c = 2\cos(\pi/(L+1))$ and $U_m$, with consistency certified by a constructive rational model \texttt{RatQ}) alongside exact determinant identities and explicit integer witnesses in Lean~4.36.0 (\texttt{Init}-only, standard axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$), while trigonometric evaluations, general-$n$ Desnanot-Jacobi/Fekete, and asymptotic lift limits are proved analytically; all thresholds and finite witnesses are corroborated by a zero-float exact-rational and ball-arithmetic suite.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction and Main Results}
 
-A real matrix $A \in \R^{p \times q}$ is \emph{strictly totally positive of order $s$} (written $\TP_s$, where $1 \le s \le \min(p,q)$) if every minor of $A$ of order $r \in \{1, \dots, s\}$ is strictly positive; it is \emph{strictly totally positive} ($\TP$) if it is $\TP_{\min(p,q)}$ \cite{Pinkus2010,FallatJohnson2011}. Checking total positivity directly from the definition requires testing exponentially many minors, which motivated a century-long search for local sufficient criteria. For polynomials with positive coefficients, Hutchinson \cite{Hutchinson1923} proved in 1923 that the local ratio condition $a_j^2 \ge 4 a_{j-1} a_{j+1}$ forces all roots to be real and negative, equivalently total nonnegativity of the associated lower-triangular Toeplitz matrix. Extending this principle to general matrices, Craven and Csordas \cite{CravenCsordas1995,CravenCsordas2004} conjectured, Dimitrov and Pe\~{n}a \cite{DimitrovPena2005} proved with the uniform constant $4$, and Katkova and Vishnyakova \cite{KatkovaVishnyakova2006} resolved sharply for every finite order $s \ge 2$ that if $A \in \R^{p \times q}$ is strictly $\TP_1$ and every contiguous $2 \times 2$ submatrix satisfies
+A real matrix $A \in \R^{p \times q}$ is \emph{strictly totally positive of order $s$} (written $\TP_s$, where $1 \le s \le \min(p,q)$) if every minor of $A$ of order $r \in \{1, \dots, s\}$ is strictly positive, and \emph{totally nonnegative of order $s$} ($\TN_s$) if all such minors are nonnegative; it is \emph{strictly totally positive} ($\TP$) if it is $\TP_{\min(p,q)}$ \cite{Pinkus2010,FallatJohnson2011}. Checking total positivity directly from the definition involves exponentially many minors. While Fekete's theorem \cite{Fekete1912} reduces the test to contiguous minors and Gasca and Pe\~{n}a's initial-minor criterion \cite{GascaPena1992} requires only $O(pq)$ minors, those characterizations still involve minors of all orders up to $\min(p,q)$, which is often intractable symbolically for high-dimensional or parametric families. This has motivated a century-long search for local sufficient criteria depending only on low-order minors.
+
+For polynomials with positive coefficients, Hutchinson \cite{Hutchinson1923} proved in 1923 that the local ratio condition $a_j^2 \ge 4 a_{j-1} a_{j+1}$ forces all zeros to be real and negative; by the Aissen-Schoenberg-Whitney-Edrei theorem \cite{AissenSchoenbergWhitney1952,Edrei1952}, this is equivalent to total nonnegativity of the associated infinite lower-triangular Toeplitz matrix. Extending this local principle to general matrices (building on their study of complex zero decreasing sequences \cite{CravenCsordas1995,CravenCsordas2004}), Craven and Csordas \cite{CravenCsordas1998} proved that an entrywise positive matrix satisfying $a_{i,j}a_{i+1,j+1} \ge \tilde{c}\, a_{i,j+1}a_{i+1,j}$ with $\tilde{c} \approx 4.0796$ (the unique real root of $x^3 - 5x^2 + 4x - 1 = 0$) is strictly $\TP$. Dimitrov and Pe\~{n}a \cite{DimitrovPena2005} sharpened this uniform threshold down to the optimal constant $4$ for strict total positivity, and Katkova and Vishnyakova \cite{KatkovaVishnyakova2006} resolved every finite order $s \ge 2$ sharply by proving that for an entrywise positive matrix $A \in \R^{p \times q}$ and $c_s := 4\cos^2(\pi/(s+1))$, the non-strict condition
 \begin{equation}\label{eq:kv-classical}
 \frac{a_{i,j}\,a_{i+1,j+1}}{a_{i,j+1}\,a_{i+1,j}} \;\ge\; 4\cos^2\!\left(\frac{\pi}{s+1}\right)
 \qquad (1 \le i \le p-1,\; 1 \le j \le q-1)
 \end{equation}
-(with strict inequality when $s = 2$), then $A$ is strictly $\TP_s$, and the constant $4\cos^2(\pi/(s+1))$ cannot be reduced.
+implies $\TN_s$, while the strict inequality ($>$) implies strict $\TP_s$ (and non-strict inequality with constant $4$ implies strict $\TP$), with sharp constants $c_s$. As a byproduct of our general proof below, Theorem~\ref{thm:sufficiency}(a) at $k = 2$ shows that for $s \ge 3$ non-strict inequality in \eqref{eq:kv-classical} already implies strict $\TP_s$ whenever $A$ is strictly $\TP_1$ (because every contiguous $2 \times 2$ cross-ratio is finite), whereas $s = 2$ genuinely requires strict inequality.
 
-A natural open question, formulated as Problem~1.65 on the AIM Problem List \emph{Theory and Applications of Total Positivity} by Charles R.~Johnson and Steven Karp \cite{AIMTotalPos2023}, asks whether this quantitative local-to-global phenomenon extends to higher orders of total positivity: given $k \ge 3$, is there a quantitative condition (parameterized by $\lambda > 0$) involving minors of order at most $k$ such that every strictly $\TP_{k-1}$ matrix satisfying the condition is automatically strictly $\TP$ (or $\TP_s$), and if so, what is the smallest constant $\lambda$ for each $k$?
+A natural open question was posed as Problem~1.65 on the AIM Problem List \emph{Theory and Applications of Total Positivity} by Charles R.~Johnson and Steven Karp \cite{AIMTotalPos2023}:
+\begin{quote}
+\emph{Suppose $\lambda \ge 4$. Given a (strictly) $\TP_1$ square matrix $A$, it is known that if $ad - \lambda bc > 0$ for every $2 \times 2$ submatrix $\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$ of $A$, then $A$ is (strictly) $\TP$. The question is if this fact can be extended to higher orders of total positivity. Namely, can the above result be extended to finding a quantitative (in $\lambda > 0$) sufficient condition, ideally involving $k \times k$ or smaller minors of $A$, such that every (strictly) $\TP_{k-1}$ matrix satisfying this condition is automatically (strictly) $\TP$? If yes, what is the smallest value of $\lambda$ for each such $k$?}
+\end{quote}
+In this paper we answer the existence question affirmatively for every $k \ge 2$ and every target order $s \ge k$ (including full $\TP$), and we completely classify the feasible weight cone and exact sharp thresholds within the natural two-parameter family of two-level contiguous-minor cross-ratio criteria \eqref{eq:form1} and \eqref{eq:form2} introduced below. Whether qualitatively different conditions on minors of order at most $k$ outside this two-level cross-ratio family yield alternative sufficient criteria remains an interesting open direction.
 
 \subsection{Contiguous Minors and Cross-Ratios}
 
@@ -149,24 +156,28 @@ R^{(k-1)}_{i,j}(A) &\;>\; \Lambda\,\bigl(R^{(k-2)}_{i,j}(A)\bigr)^{\alpha}\bigl(
 hold;
 \item[(iii)] $A$ has a strictly negative contiguous $(k+1) \times (k+1)$ minor, hence fails $\TP_{k+1}$ and therefore fails $\TP_s$ and $\TP$.
 \end{enumerate}
-Moreover, in the unweighted case $(\alpha,\beta) = (0,0)$ with $p = q = k + 1$ ($k \ge 3$) and any $\Lambda \ge 4$, the matrix $A$ can be chosen strictly $\TP_k$ with $\det(A) < 0$ while its $(k-1)$-th Dodgson condensed matrix $M^{(k-1)}(A) \in \R^{3 \times 3}$ is itself strictly $\TP$ and satisfies $b_{i_1,j_1} b_{i_2,j_2} > \Lambda\, b_{i_1,j_2} b_{i_2,j_1}$ for every $2 \times 2$ submatrix of $M^{(k-1)}(A)$.
+Moreover, in the unweighted case $(\alpha,\beta) = (0,0)$ with $p = q = k + 1$ ($k \ge 3$) and any $\Lambda \ge 4$, the matrix $A$ can be chosen strictly $\TP_k$ with $\det(A) < 0$ while its $(k-1)$-th Dodgson condensed matrix $D = (b_{i,j}) := M^{(k-1)}(A) \in \R^{3 \times 3}$ is itself strictly $\TP$ and satisfies $b_{i_1,j_1} b_{i_2,j_2} > \Lambda\, b_{i_1,j_2} b_{i_2,j_1}$ for every $2 \times 2$ submatrix of $D$.
 \end{theorem}
 
 \begin{corollary}[Complete Dichotomy for Weighted Two-Level Criteria]\label{cor:dichotomy}
 Fix integers $3 \le k < s \le \min(p,q)$ and exponents $(\alpha,\beta) \in \R^2$. A finite constant $\mu < \infty$ (equivalently, $\lambda < \infty$) exists such that every strictly $\TP_{k-1}$ matrix $A \in \R^{p \times q}$ satisfying \eqref{eq:form1} (respectively, \eqref{eq:form2}) is strictly $\TP_s$ if and only if $(\alpha,\beta) \in \mathcal{C}$. Whenever $(\alpha,\beta) \in \mathcal{C}$, the exact infimal sufficient constant is $\mu_*(s,k)$ (respectively, $\lambda_*(s,k)$), independent of $(\alpha,\beta)$.
 \end{corollary}
 
-\begin{remark}[Relation to Fallat, Gupta, and Johnson (2024)]
-Fallat, Gupta, and Johnson \cite{FallatGuptaJohnson2024} recently investigated the converse direction: whether compound matrices $C_r(A)$ or Dodgson condensed matrices $M^{(r)}(A)$ of a $\TP$ or $\TP_k$ matrix remain $\TP$ or $\TP_k$, showing negative resolutions in general and positive results for $\TP$ Hankel matrices. The final clause of Theorem~\ref{thm:obstruction} supplies a sharp complementary phenomenon: even demanding that the Dodgson condensed matrix $M^{(k-1)}(A)$ be strictly $\TP$ with arbitrarily large Katkova-Vishnyakova $2 \times 2$ cross-ratios $\Lambda \gg 4$ fails to force $A$ to be $\TP_{k+1}$ for any $k \ge 3$, unless $R^{(k-1)}_{i,j}(A)$ is properly weighted against $R^{(k-2)}(A)$ inside the cone $\mathcal{C}$.
+\begin{remark}[Precise Comparison with Fallat, Gupta, and Johnson (2024)]
+Fallat, Gupta, and Johnson \cite{FallatGuptaJohnson2024} recently studied the interaction between total positivity, compound matrices $C_r(A)$, and Dodgson condensed matrices $D_r(A) := M^{(r+1)}(A)$. They proved four main results: (i) if $A \in \R^{n \times n}$ is $\TP_{r+2}$ ($2 \le r \le n-2$), then $C_r(A)$ is not $\TP_3$; (ii) if $A$ is $\TP_{r+2}$ (respectively, $\TP_{r+3}$), then $D_r(A)$ is $\TP_2$ (respectively, $\TP_3$); (iii) for $\TP$ Hankel matrices, every $D_r(A)$ is $\TP$; and (iv) most closely related to our setting, if $A$ is $\TP_r$ ($1 \le r \le n-2$) and $D_r(A) = M^{(r+1)}(A)$ is $\TP_2$, then $A$ is $\TP_{r+2}$. In our indexing ($r = k - 2$), result (iv) shows that $A \in \TP_{k-2}$ together with $M^{(k-1)}(A) \in \TP_2$ forces $A \in \TP_k$, a qualitative two-step jump closely aligned with our boundary case Theorem~\ref{thm:sufficiency}(b). Our Theorem~\ref{thm:obstruction} establishes the exact ceiling of that Dodgson-condensation mechanism: no quantitative strengthening of $M^{(k-1)}(A)$ alone can push total positivity even one order higher to $\TP_{k+1}$ for any $k \ge 3$, even when $M^{(k-1)}(A)$ is itself strictly $\TP$ with all $2 \times 2$ cross-ratios exceeding an arbitrary $\Lambda \gg 4$. Conversely, Theorem~\ref{thm:sufficiency} shows that weighting $R^{(k-1)}_{i,j}(A) - 1$ against $R^{(k-2)}(A)$ inside the cone $\mathcal{C}$ overcomes this barrier and propagates strict total positivity across all orders $s \ge k + 1$ up to full $\TP$.
 \end{remark}
 
-\begin{remark}[Why Leibniz Permutation-Ratio Criteria Collapse to $k = 2$]
-One might ask whether replacing cross-ratios by a $k \times k$ Leibniz even-versus-odd permutation ratio $\sum_{\sigma \in A_k} \prod_{t=1}^k a_{i_t,j_{\sigma(t)}} > \Lambda \sum_{\sigma \notin A_k} \prod_{t=1}^k a_{i_t,j_{\sigma(t)}}$ avoids the weight $R^{(k-2)}$. For $k = 3$ and any $\TP_2$ $3 \times 3$ submatrix $B$, every even product is at most $b_{11}b_{22}b_{33}$ while the odd sum exceeds $b_{12}b_{21}b_{33} + b_{11}b_{23}b_{32}$, so requiring the Leibniz ratio to exceed $3\Lambda$ already implies $b_{11}b_{22}/(b_{12}b_{21}) > \Lambda$ and $b_{22}b_{33}/(b_{23}b_{32}) > \Lambda$, collapsing directly to the $k = 2$ Katkova-Vishnyakova hypothesis \eqref{eq:kv-classical} whenever $\Lambda \ge 4$. By contrast, our two-level condition \eqref{eq:form1} genuinely detects higher-order total positivity even when $R^{(1)}_{i,j}$ is arbitrarily close to $1$.
+\begin{remark}[Limitation of Leibniz Permutation-Ratio Criteria]
+One might ask whether replacing cross-ratios by a $k \times k$ Leibniz even-versus-odd permutation ratio
+\[
+\sum_{\sigma \in A_k} \prod_{t=1}^k a_{i_t,j_{\sigma(t)}} \;>\; \Lambda \sum_{\sigma \notin A_k} \prod_{t=1}^k a_{i_t,j_{\sigma(t)}}
+\]
+avoids the weight $R^{(k-2)}$. For $k = 3$ and any $\TP_2$ $3 \times 3$ submatrix $B$, every even product is at most $b_{11}b_{22}b_{33}$ while the odd sum exceeds $b_{12}b_{21}b_{33} + b_{11}b_{23}b_{32}$, so requiring the Leibniz ratio of $B$ to exceed $3\Lambda$ already implies $b_{11}b_{22}/(b_{12}b_{21}) > \Lambda$ and $b_{22}b_{33}/(b_{23}b_{32}) > \Lambda$. Applied to all contiguous $3 \times 3$ submatrices of $A \in \R^{p \times q}$ ($p, q \ge 3$), this forces $R^{(1)}_{i,j}(A) > \Lambda$ on every contiguous $2 \times 2$ block that occurs as the top-left or bottom-right submatrix of a $3 \times 3$ block, i.e., for every contiguous $(i,j)$ except the two off-diagonal corners $(1, q-1)$ and $(p-1, 1)$. Consequently, a Leibniz-ratio threshold cannot detect higher-order total positivity in the genuinely higher-order regime where $R^{(1)}_{i,i}(A) \to 1^+$ (in particular, it fails on every lifted matrix $\mathcal{L}_\varepsilon(T)$ as $\varepsilon \to 0^+$), whereas our two-level condition \eqref{eq:form1} remains sharp precisely in this regime.
 \end{remark}
 
 \section{Algebraic Preliminaries: Fekete's Lemma and the Octahedron Recurrence}
 
-For completeness and to make the proof of Theorem~\ref{thm:sufficiency} self-contained, we record short proofs of Fekete's criterion for partial total positivity $\TP_s$ and the exact cross-ratio octahedron recurrence.
+For completeness and to make the proof of Theorem~\ref{thm:sufficiency} self-contained, we record short proofs of Fekete's criterion for partial total positivity $\TP_s$ and the exact cross-ratio octahedron recurrence (a normalized form of Dodgson condensation and the octahedron recurrence of Robbins and Rumsey \cite{RobbinsRumsey1986}, Fomin and Zelevinsky \cite{FominZelevinsky2002}, and Speyer \cite{Speyer2007}).
 
 \begin{lemma}[Fekete's Criterion for Partial Total Positivity \cite{Fekete1912,Pinkus2010}]\label{lem:fekete}
 Let $A \in \R^{p \times q}$ and $1 \le s \le \min(p,q)$. If $M^{(r)}_{i,j}(A) > 0$ for every $1 \le r \le s$, $1 \le i \le p-r+1$, and $1 \le j \le q-r+1$, then $A$ is strictly $\TP_s$.
@@ -191,7 +202,7 @@ Cancelling the common sign yields $\det B_{\{u,w\},\{j_1,j_r\}} = \det A_{S,T}\,
 \[
 \det A_{I,J}\, B_{a,j_1} \;=\; \det A_{S \cup \{i_1,a\},\, J}\, B_{i_r,j_1} + \det A_{S \cup \{a,i_r\},\, J}\, B_{i_1,j_1}.
 \]
-Both $S \cup \{i_1, a\}$ and $S \cup \{a, i_r\}$ have strictly smaller span than $I$ (since $i_1 < a < i_r$), so their dispersions with $J$ are strictly less than $\operatorname{disp}(I,J)$. By the induction hypotheses on order and dispersion, all five factors on the right-hand side and $B_{a,j_1}$ on the left-hand side are strictly positive, whence $\det A_{I,J} > 0$.
+Both $S \cup \{i_1, a\}$ and $S \cup \{a, i_r\}$ have strictly smaller span than $I$ (since $i_1 < a < i_r$), so their dispersions with $J$ are strictly less than $\operatorname{disp}(I,J)$. By the induction hypotheses on order and dispersion, all four factors on the right-hand side and $B_{a,j_1}$ on the left-hand side are strictly positive, whence $\det A_{I,J} > 0$.
 \end{proof}
 
 \begin{lemma}[Desnanot-Jacobi and Exact Cross-Ratio Octahedron Recurrence]\label{lem:desnanot-octahedron}
@@ -431,7 +442,7 @@ Fix $2 \le k < s \le \min(p,q)$, $(\alpha,\beta) \in \R^2$, and $\varepsilon > 0
 \qquad\text{and}\qquad
 \lambda_*(s,k) - \lambda \;<\; \frac{\varepsilon}{2}.
 \]
-(Note that $4\cos^2(\pi/L) < 4\cos^2(\pi/(L+1))$ strictly for all $L \ge 3$.) For a small rational parameter $\eta \in (0, \lambda^{-1})$, define the symmetric Toeplitz matrix $T(\eta) \in \Q^{P \times Q}$ by
+(Note that $4\cos^2(\pi/L) < 4\cos^2(\pi/(L+1))$ strictly for all $L \ge 3$.) For a small rational parameter $\eta \in (0, \lambda^{-1})$, define the Toeplitz matrix $T(\eta) \in \Q^{P \times Q}$ (symmetric when $P = Q$) by
 \begin{equation}\label{eq:toeplitz-base}
 T(\eta)_{i,j} \;:=\; b^{|i-j|}\, \eta^{|i-j|(|i-j|-1)/2}
 \qquad (1 \le i \le P,\; 1 \le j \le Q).
@@ -462,7 +473,7 @@ If $k \ge 3$, define $A_0 := T(\eta)$ and inductively set $A_r := \mathcal{L}_{\
 Since $\lim (R^{(k-2)}_{i,j}(A))^\alpha (R^{(k-2)}_{i+1,j+1}(A))^\beta = 1^{\alpha+\beta} = 1$ for every $(\alpha,\beta) \in \R^2$ and $\lambda > \lambda_*(s,k) - \varepsilon/2$, choosing $\varepsilon_1, \dots, \varepsilon_{k-2} > 0$ sufficiently small guarantees both inequalities in (ii) simultaneously.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:obstruction}: Complete Exponent Obstruction}
+\section{Proof of Theorem~\ref{thm:obstruction}: Complete Exponent Obstruction}\label{sec:obstruction}
 
 We construct explicit $N_1 \times N_2$ matrices at base order $k = 3$ directly from their contiguous $2 \times 2$ cross-ratio matrices, and then lift $k - 3$ times via Lemma~\ref{lem:lift-props}. Recall that any array $R^{(1)} = (\rho_{i,j})$ of strictly positive real numbers of size $(N_1 - 1) \times (N_2 - 1)$ uniquely determines a matrix $A \in \R^{N_1 \times N_2}$ with first row and first column identically $1$ via the recursion
 \begin{equation}\label{eq:from-R1}
@@ -474,7 +485,7 @@ whose contiguous $2 \times 2$ cross-ratios satisfy $R^{(1)}_{i,j}(A) = \rho_{i,j
 \begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
 Fix $3 \le k < s \le \min(p,q)$, $(\alpha,\beta) \in \R^2 \setminus \mathcal{C}$, and $\Lambda > 0$. Without loss of generality assume $\Lambda \ge 1$. Set $P := p - k + 3 \ge 4$ and $Q := q - k + 3 \ge 4$. We first construct a base matrix $B \in \R^{P \times Q}$ that is strictly $\TP_3$, satisfies
 \begin{equation}\label{eq:base-obs-ineq}
-R^{(2)}_{i,j}(B) - 1 \;>\; 2\Lambda\,\bigl(R^{(1)}_{i,j}(B)\bigr)^{\alpha}\bigl(R^{(1)}_{i+1,j+1}(B)\bigr)^{\beta}
+R^{(2)}_{i,j}(B) - 1 \;\ge\; 2\Lambda\,\bigl(R^{(1)}_{i,j}(B)\bigr)^{\alpha}\bigl(R^{(1)}_{i+1,j+1}(B)\bigr)^{\beta}
 \qquad (1 \le i \le P-2,\; 1 \le j \le Q-2),
 \end{equation}
 and has a strictly negative contiguous $4 \times 4$ minor. Note that \eqref{eq:base-obs-ineq} automatically implies $R^{(2)}_{i,j}(B) > 2\Lambda (R^{(1)}_{i,j})^\alpha (R^{(1)}_{i+1,j+1})^\beta$ as well.
@@ -486,12 +497,12 @@ We partition $\R^2 \setminus \mathcal{C}$ into three cases.
 Choose a large parameter $q_0 \ge 4$ and a small parameter $\delta \in (0, 1]$ specified below. Define the $(P-1) \times (Q-1)$ cross-ratio array $\rho_{i,j} > 1$ as follows:
 \begin{itemize}
 \item On the main diagonal ($i = j$): set $\rho_{2,2} := q_0$, and $\rho_{i,i} := 1 + \delta$ for all $i \neq 2$.
-\item On the first off-diagonals ($|i - j| = 1$): choose $\eta_1, \eta_2, \eta_3 \in (0, 1)$ and set
+\item On the first off-diagonals ($|i - j| = 1$): choose $\eta_1, \eta_2 \in (0, 1)$ (and $\eta_3 \in (0, 1)$ whenever $\max(P,Q) \ge 5$) and set
 \[
 1 - \rho_{1,2}^{-1} = 1 - \rho_{2,1}^{-1} := \eta_1, \qquad
 1 - \rho_{2,3}^{-1} = 1 - \rho_{3,2}^{-1} := \eta_2,
 \]
-and $1 - \rho_{i,j}^{-1} := \eta_3$ for all other pairs with $|i - j| = 1$ (if $\min(P,Q) \ge 5$).
+and $1 - \rho_{i,j}^{-1} := \eta_3$ for all other pairs with $|i - j| = 1$ (which occur precisely when $\max(P,Q) \ge 5$).
 \item On all remaining entries ($d := |i - j| \ge 2$): choose $\tau \in (0, \tfrac{1}{2}]$ and set
 \[
 1 - \rho_{i,j}^{-1} \;:=\; \tau^{d(d-1)}.
@@ -523,7 +534,7 @@ R^{(2)}_{1,1}(B) - 1 \;=\; 2\Lambda (1+\delta)^\alpha q_0^\beta,
 \qquad
 R^{(2)}_{2,2}(B) - 1 \;=\; 2\Lambda q_0^\alpha (1+\delta)^\beta.
 \]
-If $\min(P,Q) \ge 5$, choose $\eta_3 \in (0,1)$ small enough that $R^{(2)}_{r,r}(B) = \delta^2 / \eta_3^2 > 1 + 2\Lambda (1+\delta)^{\alpha+\beta}$ for every $r \ge 3$.
+Whenever $\max(P,Q) \ge 5$, pick $\eta_3 \in (0,1)$, and if furthermore $\min(P,Q) \ge 5$, choose $\eta_3 \in (0,1)$ small enough that $R^{(2)}_{r,r}(B) = \delta^2 / \eta_3^2 > 1 + 2\Lambda (1+\delta)^{\alpha+\beta}$ for every $3 \le r \le \min(P,Q) - 2$.
 
 Now examine every off-diagonal entry $R^{(2)}_{i,j}(B)$ with $d := |i - j| \ge 1$. For $\tau \in (0, \tfrac{1}{2}]$, every entry $\rho_{u,v}$ with $|u - v| \ge 2$ satisfies $\rho_{u,v} = (1 - \tau^{|u-v|(|u-v|-1)})^{-1} \in (1, 2]$, so the weight $\rho_{i,j}^\alpha \rho_{i+1,j+1}^\beta$ is bounded above by a constant $W = W(q_0, \delta, \eta_1, \eta_2, \eta_3, \alpha, \beta)$ independent of $\tau \in (0, \tfrac{1}{2}]$. Meanwhile, in \eqref{eq:R2-exact}:
 \begin{itemize}
@@ -557,7 +568,7 @@ R^{(2)}_{1,1}(B) - 1 \;=\; 2\Lambda q_0^\alpha (1+\delta)^\beta,
 \qquad
 R^{(2)}_{2,2}(B) - 1 \;=\; 2\Lambda (1+\delta)^{\alpha+\beta}.
 \]
-Choose $\eta_3 \in (0,1)$ and $\tau \in (0, \tfrac{1}{2}]$ small exactly as in Case~1 so that $B$ is strictly $\TP_3$, satisfies \eqref{eq:base-obs-ineq} for all $(i,j)$, and has $R^{(2)}_{1,2}(B), R^{(2)}_{2,1}(B) > 2$. Then
+Choose $\eta_3 \in (0,1)$ whenever $\max(P,Q) \ge 5$ (and small enough to make $R^{(2)}_{r,r}(B) > 1 + 2\Lambda(1+\delta)^{\alpha+\beta}$ for $3 \le r \le \min(P,Q)-2$ if $\min(P,Q) \ge 5$) and $\tau \in (0, \tfrac{1}{2}]$ small exactly as in Case~1 so that $B$ is strictly $\TP_3$, satisfies \eqref{eq:base-obs-ineq} for all $(i,j)$, and has $R^{(2)}_{1,2}(B), R^{(2)}_{2,1}(B) > 2$. Then
 \begin{align*}
 \bigl(R^{(2)}_{1,1}(B) - 1\bigr)\bigl(R^{(2)}_{2,2}(B) - 1\bigr)
 &\;=\; 4\Lambda^2 (1+\delta)^{\alpha+2\beta} q_0^\alpha
@@ -569,15 +580,19 @@ so again $\det B_{[1,4],[1,4]} < 0$.
 
 \medskip
 \noindent\textbf{Case 3: $\beta < 0$ (and arbitrary $\alpha \in \R$).}
-Apply Case~2 with the swapped pair $(\beta, \alpha)$ to obtain a strictly $\TP_3$ matrix $\widetilde{B} \in \R^{P \times Q}$ satisfying $R^{(2)}_{i,j}(\widetilde{B}) - 1 > 2\Lambda (R^{(1)}_{i,j}(\widetilde{B}))^\beta (R^{(1)}_{i+1,j+1}(\widetilde{B}))^\alpha$ and $\det \widetilde{B}_{[1,4],[1,4]} < 0$. Let $J_m$ be the $m \times m$ reversal permutation matrix with $(J_m)_{i,j} = \delta_{i, m+1-j}$, and set $B := J_P \widetilde{B} J_Q$. Reversing both rows and columns preserves the sign of every minor (since reversing $r$ rows and $r$ columns multiplies any $r \times r$ minor by $(-1)^{r(r-1)/2} \cdot (-1)^{r(r-1)/2} = +1$), so $B$ is strictly $\TP_3$ and has a strictly negative contiguous $4 \times 4$ minor (namely $B_{[P-3,P],[Q-3,Q]}$). Moreover, $R^{(r)}_{i,j}(B) = R^{(r)}_{P-r+1-i,\, Q-r+1-j}(\widetilde{B})$, which swaps $R^{(1)}_{i,j}$ and $R^{(1)}_{i+1,j+1}$ and thus yields \eqref{eq:base-obs-ineq} for $(\alpha,\beta)$. (By shifting the large entry $\rho_{3,3} = q_0$ directly in the top-left $4 \times 4$ block instead of reversing, one can even keep the negative minor at $[1,4] \times [1,4]$.)
+Apply Case~2 with the swapped pair $(\beta, \alpha)$ to obtain a strictly $\TP_3$ matrix $\widetilde{B} \in \R^{P \times Q}$ satisfying $R^{(2)}_{i,j}(\widetilde{B}) - 1 \ge 2\Lambda (R^{(1)}_{i,j}(\widetilde{B}))^\beta (R^{(1)}_{i+1,j+1}(\widetilde{B}))^\alpha$ and $\det \widetilde{B}_{[1,4],[1,4]} < 0$. Let $J_m$ be the $m \times m$ reversal permutation matrix with $(J_m)_{i,j} = \delta_{i, m+1-j}$, and set $B := J_P \widetilde{B} J_Q$. Reversing both rows and columns preserves the sign of every minor (since reversing $r$ rows and $r$ columns multiplies any $r \times r$ minor by $(-1)^{r(r-1)/2} \cdot (-1)^{r(r-1)/2} = +1$), so $B$ is strictly $\TP_3$ and has a strictly negative contiguous $4 \times 4$ minor (namely $B_{[P-3,P],[Q-3,Q]}$). Moreover, $R^{(r)}_{i,j}(B) = R^{(r)}_{P-r+1-i,\, Q-r+1-j}(\widetilde{B})$, which swaps $R^{(1)}_{i,j}$ and $R^{(1)}_{i+1,j+1}$ and thus yields \eqref{eq:base-obs-ineq} for $(\alpha,\beta)$.
 
 \medskip
 \noindent\textbf{Lifting from $k = 3$ to general $k \ge 3$.}
-If $k = 3$, set $A := B$. If $k \ge 4$, apply the $(k-3)$-fold iterated integral lift $A := \mathcal{L}_{\varepsilon_{k-3}} \circ \cdots \circ \mathcal{L}_{\varepsilon_1}(B) \in \R^{p \times q}$ with positive parameters $\varepsilon_1, \dots, \varepsilon_{k-3}$ chosen successively small. By Lemma~\ref{lem:lift-props}(c), $A$ is strictly $\TP_k$, and as $\varepsilon_1, \dots, \varepsilon_{k-3} \to 0^+$ sequentially, $R^{(k-2)}_{u,v}(A) \to R^{(1)}_{u,v}(B)$ and $R^{(k-1)}_{i,j}(A) \to R^{(2)}_{i,j}(B)$. Because \eqref{eq:base-obs-ineq} has the strict factor $2\Lambda > \Lambda$, for sufficiently small $\varepsilon_r$ every $(i,j)$ satisfies both inequalities in (ii) with constant $\Lambda$. By Lemma~\ref{lem:lift-props}(b), the contiguous $(k+1) \times (k+1)$ minor corresponding to the negative $4 \times 4$ minor of $B$ satisfies $M^{(k+1)}_{i_0,j_0}(A) = (\prod_{r=1}^{k-3} \varepsilon_r^{3+r}) M^{(4)}_{i_0,j_0}(B) + o(\prod \varepsilon_r^{3+r}) < 0$, so $A$ fails $\TP_{k+1}$ (and hence fails $\TP_s$ for all $s \ge k + 1$).
+If $k = 3$, set $A := B$ (since $2\Lambda > \Lambda$ and every weight $(R^{(1)}_{i,j}(B))^\alpha (R^{(1)}_{i+1,j+1}(B))^\beta > 0$, \eqref{eq:base-obs-ineq} immediately implies both strict inequalities in (ii) with constant $\Lambda$). If $k \ge 4$, define $A_0 := B$ and inductively set $A_r := \mathcal{L}_{\varepsilon_r}(A_{r-1}) \in \R^{(P+r) \times (Q+r)}$ for $r = 1, \dots, k - 3$. Letting $(i_0, j_0)$ denote the contiguous index of the strictly negative $4 \times 4$ minor of $B$ (so $M^{(4)}_{i_0,j_0}(A_0) < 0$), we maintain by stepwise induction on $r$ that $A_r$ is strictly $\TP_{3+r}$ and $M^{(4+r)}_{i_0,j_0}(A_r) < 0$. Indeed, given $A_{r-1}$ strictly $\TP_{2+r}$ with $M^{(3+r)}_{i_0,j_0}(A_{r-1}) < 0$, Lemma~\ref{lem:lift-props}(b) yields
+\[
+M^{(4+r)}_{i_0,j_0}\bigl(\mathcal{L}_{\varepsilon_r}(A_{r-1})\bigr) \;=\; \varepsilon_r^{3+r} M^{(3+r)}_{i_0,j_0}(A_{r-1}) + O(\varepsilon_r^{4+r}) \qquad (\varepsilon_r \to 0^+),
+\]
+where the implied constant depends only on the already fixed matrix $A_{r-1}$, so $M^{(4+r)}_{i_0,j_0}(A_r) < 0$ for every sufficiently small $\varepsilon_r > 0$ (and in Cases~1 and~2, where $(i_0,j_0) = (1,1)$, Lemma~\ref{lem:lift-props}(a) gives the exact equality $M^{(4+r)}_{1,1}(A_r) = \varepsilon_r^{3+r} M^{(3+r)}_{1,1}(A_{r-1}) < 0$). Simultaneously, by Lemma~\ref{lem:lift-props}(c), choosing $\varepsilon_1, \dots, \varepsilon_{k-3} > 0$ successively small keeps $A_r$ strictly $\TP_{3+r}$ at each step and drives $R^{(k-2)}_{u,v}(A_{k-3})$ and $R^{(k-1)}_{i,j}(A_{k-3})$ arbitrarily close to $R^{(1)}_{u,v}(B)$ and $R^{(2)}_{i,j}(B)$, respectively. Since \eqref{eq:base-obs-ineq} holds with the strict margin $2\Lambda > \Lambda$ and every weight $(R^{(1)}_{i,j}(B))^\alpha (R^{(1)}_{i+1,j+1}(B))^\beta > 0$, choosing $\varepsilon_1, \dots, \varepsilon_{k-3} > 0$ sufficiently small yields $A := A_{k-3} \in \R^{p \times q}$ strictly $\TP_k$, satisfying both strict inequalities in (ii) with constant $\Lambda$, and having $M^{(k+1)}_{i_0,j_0}(A) < 0$ (so $A$ fails $\TP_{k+1}$, and hence fails $\TP_s$ and $\TP$).
 
 \medskip
 \noindent\textbf{Dodgson-$\TP$ separation clause.}
-Finally, take $(\alpha,\beta) = (0,0)$, $p = q = k + 1$, and $\Lambda \ge 4$. In Case~1 above with $P = Q = 4$, our $4 \times 4$ strictly $\TP_3$ matrix $B$ has $R^{(2)}_{i,j}(B) > 2\Lambda \ge 8$ for all $i, j \in \{1, 2\}$, and after $k - 3$ lifts we obtain $A \in \R^{(k+1) \times (k+1)}$ strictly $\TP_k$ with $\det(A) < 0$ and $R^{(k-1)}_{i,j}(A) > \Lambda \ge 4$ for all $i, j \in \{1, 2\}$. Consider the $3 \times 3$ Dodgson condensed matrix $D := M^{(k-1)}(A)$. Its entries are strictly positive (since $A$ is $\TP_{k-1}$), and its four contiguous $2 \times 2$ cross-ratios are precisely $R^{(k-1)}_{i,j}(A) > \Lambda \ge 4$. Every non-contiguous $2 \times 2$ cross-ratio of a $3 \times 3$ entrywise positive matrix is a product of contiguous $2 \times 2$ cross-ratios (specifically $d_{11}d_{33}/(d_{13}d_{31}) = R^{(k-1)}_{11}R^{(k-1)}_{12}R^{(k-1)}_{21}R^{(k-1)}_{22} > \Lambda^4 > \Lambda$, and similarly for $2$-factor edges), so EVERY $2 \times 2$ submatrix of $D$ satisfies $b_{i_1,j_1} b_{i_2,j_2} > \Lambda\, b_{i_1,j_2} b_{i_2,j_1}$. Since $\Lambda \ge 4 > 2 = 4\cos^2(\pi/4)$, the classical Katkova-Vishnyakova theorem (Theorem~\ref{thm:sufficiency} at $k = 2, s = 3$) implies that $D = M^{(k-1)}(A)$ is itself strictly $\TP$.
+Finally, take $(\alpha,\beta) = (0,0)$, $p = q = k + 1$, and $\Lambda \ge 4$. In Case~1 above with $P = Q = 4$, our $4 \times 4$ strictly $\TP_3$ matrix $B$ satisfies $R^{(2)}_{i,j}(B) \ge 1 + 2\Lambda > 2\Lambda \ge 8$ for all $i, j \in \{1, 2\}$, and after $k - 3$ lifts we obtain $A \in \R^{(k+1) \times (k+1)}$ strictly $\TP_k$ with $\det(A) < 0$ and $R^{(k-1)}_{i,j}(A) > \Lambda \ge 4$ for all $i, j \in \{1, 2\}$. Consider the $3 \times 3$ Dodgson condensed matrix $D = (b_{i,j}) := M^{(k-1)}(A)$. Its entries are strictly positive (since $A$ is $\TP_{k-1}$), and its four contiguous $2 \times 2$ cross-ratios are precisely $R^{(k-1)}_{i,j}(A) > \Lambda \ge 4$. Every non-contiguous $2 \times 2$ cross-ratio of a $3 \times 3$ entrywise positive matrix is a product of contiguous $2 \times 2$ cross-ratios (specifically $b_{1,1}b_{3,3}/(b_{1,3}b_{3,1}) = R^{(k-1)}_{1,1}R^{(k-1)}_{1,2}R^{(k-1)}_{2,1}R^{(k-1)}_{2,2} > \Lambda^4 > \Lambda$, and similarly for the four $2$-factor edge submatrices), so every $2 \times 2$ submatrix of $D$ satisfies $b_{i_1,j_1} b_{i_2,j_2} > \Lambda\, b_{i_1,j_2} b_{i_2,j_1}$. Since $\Lambda \ge 4 > 2 = 4\cos^2(\pi/4)$, the classical Katkova-Vishnyakova theorem (Theorem~\ref{thm:sufficiency} at $k = 2, s = 3$) implies that $D = M^{(k-1)}(A)$ is itself strictly $\TP$.
 \end{proof}
 
 \section{Exact Verification, Machine-Checked Core, and Quantitative Certificates}
@@ -588,26 +603,27 @@ To eliminate algebraic or computational oversights, all main mechanisms and fini
 \item \textbf{Zero-float exact-rational and ball-arithmetic layer} (script \nolinkurl{verify/verify_zero_float.py}, AST-enforced with zero float literals, zero \texttt{float()} calls, and zero floating-point imports): verifies over $\Q$ (via exact \nolinkurl{fractions.Fraction} Gaussian elimination) and 80-digit \nolinkurl{flint.arb} interval arithmetic: (i) Cassini's identity in $\Q[c]$ for $m = 1, \dots, 18$ and exact minimal polynomials and ball enclosures of $\lambda_*(s,k)$ and $\mu_*(s,k)$ for $L = s - k + 2 \in \{3, \dots, 10\}$; (ii) $10$ exact-rational sharpness witnesses for Theorem~\ref{thm:sharpness} across $2 \le k < s \le n \le 6$ (including the partial case $s < n$); (iii) explicit rational obstruction witnesses for Theorem~\ref{thm:obstruction} at $\Lambda \in \{10, 100, 1000\}$ ($k = 3$), lifted $k \in \{4, 5\}$ ($\Lambda = 100$), subcritical $(\alpha,\beta) = (\tfrac{1}{4}, \tfrac{1}{4})$, and negative-exponent pairs $(-1, 2)$ and $(2, -1)$; and (iv) exact Desnanot-Jacobi and octahedron identities on a $5 \times 5$ spike matrix satisfying Theorem~\ref{thm:sufficiency}.
 \item \textbf{High-precision independent verification} (\nolinkurl{verify/hp_check.py}): 100-digit \texttt{mpmath} cross-check of Chebyshev identities up to $L = 12$, $14$ sharpness witnesses up to $n = 7$ within $2 \times 10^{-5}$ of $\lambda_*(s,k)$, exact lift determinant scaling, and $1{,}000$ randomized super-solution trials across $L \in \{3, \dots, 8\}$ and four valid weight pairs $(\alpha,\beta) \in \mathcal{C}$ with $R^{(k-2)}$ spikes up to $10^8$.
 \item \textbf{Adversarial test suite} (\nolinkurl{tests/test_verification.py}, run via \texttt{pytest -W error}): 10 tests enforcing AST $(0,0,0)$ and testing negative controls (below-threshold failure vs.\ above-threshold positivity, boundary $s = k$ non-strict zero-determinant failure, Dodgson-$\TP$ separation at $\Lambda = 1000$, and exact lift scaling).
-\item \textbf{Lean~4.36.0 \texttt{Init}-only formalization} (modules \texttt{HigherOrderKV} and \texttt{AuditAxioms} in directory \texttt{lean/}): builds cleanly with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}; every audited declaration uses only standard axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$.
+\item \textbf{Lean~4.36.0 \texttt{Init}-only formalization} (modules \texttt{HigherOrderKV} and \texttt{AuditAxioms} in directory \texttt{lean/}): builds cleanly with \texttt{-DwarningAsError=true}, zero placeholder tactics, and zero native evaluation; all $17$ audited declarations use only standard axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$. Crucially, the entire algebraic induction engine of Theorem~\ref{thm:sufficiency} is proved universally over an abstract linearly ordered field \texttt{OrderedField F} (whose consistency is certified by a constructive quotient model \texttt{RatQ}), so every theorem in namespace \texttt{OF} applies directly to $\R$ at the actual irrational constants $c = 2\cos(\pi/(L+1))$, irrational $U_m$, and arbitrary real positive gauge profiles $p_A(i,j) = (R^{(k-2)}_{i,j})^{\tilde{\alpha}}$ and $p_B(i,j) = (R^{(k-2)}_{i,j})^{\tilde{\beta}}$.
 \end{enumerate}
 
-Table~\ref{tab:lean-map} states the exact correspondence between the manuscript results and the machine-checked Lean~4.36.0 declarations, separating the formal kernel layer (over $\Z$ and exact positive rationals \texttt{PosQ}) from the real-analytic steps proved in the paper.
+Table~\ref{tab:lean-map} states the exact correspondence between the manuscript results and the $17$ machine-checked Lean~4.36.0 declarations, separating the formally verified \texttt{OrderedField}/$\Z$ kernel layer from the real-analytic steps proved in the paper. Appendix~\ref{app:lean-sigs} reproduces the exact Lean~4.36.0 signatures so the formal scope can be audited directly from this manuscript.
 
 \begin{table}[htbp]
 \centering
 \caption{Exact correspondence between manuscript results and Lean~4.36.0 (\texttt{Init}-only) declarations in \nolinkurl{lean/HigherOrderKV.lean}. Every declaration is audited by \nolinkurl{lean/AuditAxioms.lean} with standard axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$.}
 \label{tab:lean-map}
 \footnotesize
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.5cm} >{\raggedright\arraybackslash}p{5.9cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{5.6cm} >{\raggedright\arraybackslash}p{6.0cm} @{}}
 \toprule
 Manuscript Result & Lean 4.36.0 Declaration(s) & Formalized Scope vs.\ Analytic Layer \\
 \midrule
-Lemma~\ref{lem:chebyshev}(c) (Cassini) & \texttt{cassini\_identity} & Formal: all $m \in \N$, $c \in \Z$. Analytic: evaluation at $c = 2\cos(\pi/(L+1)) \in \R$. \\
-Theorem~\ref{thm:sufficiency} (Form II $\Rightarrow$ I, gauge) & \texttt{form2\_implies\_form1}, \texttt{gauge\_cancellation} & Formal: exact over \texttt{PosQ} and $\alpha,\beta \in \N$. Analytic: real exponents $(\alpha,\beta) \in \mathcal{C}$. \\
-Theorem~\ref{thm:sufficiency} (Induction engine) & \texttt{one\_minus\_inv\_gt}, \texttt{base\_step\_form1}, \texttt{inductive\_step\_chebyshev}, \texttt{full\_grid\_induction} & Formal: complete base ($m=1\to 2$), step ($m\to m+1$), and arbitrary-$L$ grid closure over \texttt{PosQ}. Analytic: real-valued grid, general-$n$ Desnanot-Jacobi, Fekete. \\
+Ordered-field model & \texttt{OrderedField}, \texttt{RatQ.instOrderedField} & Formal: standard linearly ordered field axioms plus constructive rational model \texttt{RatQ} certifying consistency. \\
+Lemma~\ref{lem:chebyshev}(c) (Cassini) & \texttt{OF.cassini\_identity} & Formal: all $m \in \N$ and $c \in F$ in any \texttt{OrderedField F} (including $c = 2\cos(\pi/(L+1)) \in \R$). Analytic: trig evaluation $U_m = \sin((m+1)\theta)/\sin\theta > 1$. \\
+Theorem~\ref{thm:sufficiency} (Form II $\Rightarrow$ I, gauge) & \texttt{OF.form2\_implies\_form1}, \texttt{OF.gauge\_cancellation}, \texttt{OF.gauge\_cancellation\_grid} & Formal: any \texttt{OrderedField F} and arbitrary positive real-power profiles $p_A, p_B : \N \to \N \to F$. Analytic: monotonicity of $x^\alpha$ for $(\alpha,\beta) \in \mathcal{C}$. \\
+Theorem~\ref{thm:sufficiency} (Induction engine) & \texttt{OF.one\_minus\_inv\_gt}, \texttt{OF.base\_step\_form1}, \texttt{OF.inductive\_step\_chebyshev}, \texttt{OF.octahedron\_gauge\_reduction}, \texttt{OF.full\_grid\_induction}, \texttt{OF.theorem1\_algebraic\_engine} & Formal: complete base ($m=1\to 2$), gauge-reduction step, inductive step ($m\to m+1$), and arbitrary-$L$ closure over any \texttt{OrderedField F} (instantiating $\R$ directly). Analytic: general-$n$ Desnanot-Jacobi, Fekete, and trig positivity of $U_m$. \\
 Lemma~\ref{lem:desnanot-octahedron}(a) & \texttt{desnanot\_jacobi\_3x3}, \texttt{det4\_neg\_of\_3x3\_minor\_gap} & Formal: universal $3 \times 3$ Desnanot-Jacobi over $\Z$ and $4 \times 4$ negativity criterion. Analytic: general-$r$ Sylvester identity. \\
 Lemma~\ref{lem:lift-props}(a) & \texttt{lift\_det\_2\_to\_3} & Formal: universal $2 \times 2 \to 3 \times 3$ identity $\det \mathcal{L}_\varepsilon(T) = \varepsilon^2 \det T$ over $\Z$. Analytic: general $r$ and $\varepsilon \to 0^+$ asymptotics. \\
-Theorem~\ref{thm:sharpness} (witness) & \texttt{sharpness\_k3\_n4\_witness} & Formal: exact integer $4 \times 4$ strictly $\TP_3$ witness ($k=3,s=4$) achieving $>1.98$ (Form II) and $>0.98$ (Form I) with $\det < 0$. \\
+Theorem~\ref{thm:sharpness} (witness) & \texttt{sharpness\_k3\_n4\_witness} & Formal: exact integer $4 \times 4$ strictly $\TP_3$ witness ($k=3,s=4$) certifying squared normalized inequalities $> (198/100)^2$ (Form~II) and $> (98/100)^2$ (Form~I) at symmetric weights $(\tfrac{1}{2},\tfrac{1}{2})$ with $\det < 0$. \\
 Theorem~\ref{thm:obstruction} (witness) & \texttt{obstruction\_4x4\_lambda100\_witness} & Formal: exact integer $4 \times 4$ strictly $\TP_3$ witness with $M^{(2)}$ strictly $\TP$, all $R^{(2)}_{i,j} > 100$, and $\det < 0$. \\
 Theorem~\ref{thm:sufficiency}(b) (boundary) & \texttt{boundary\_s\_eq\_k\_nonstrict\_witness} & Formal: exact $3 \times 3$ strictly $\TP_2$ witness with $R^{(2)}_{1,1} = 1$ and $\det = 0$. \\
 \bottomrule
@@ -643,7 +659,7 @@ $10$ & $4\cos^2(\pi/11)$ & $3.68250706566236$ & $2.68250706566236$ \\
 
 \begin{table}[htbp]
 \centering
-\caption{Exact-rational sharpness witnesses for Theorem~\ref{thm:sharpness} certified over $\Q$ in \texttt{verify/verify\_zero\_float.py} using Toeplitz base \eqref{eq:toeplitz-base} with $\eta = 10^{-3}$ and $(k-2)$-fold lift $\mathcal{L}_{10^{-6}}$ ($k \ge 3$). Every witness is strictly $\TP_{s-1}$ with $\det A_{[1,s],[1,s]} < 0$.}
+\caption{Exact-rational sharpness witnesses for Theorem~\ref{thm:sharpness} evaluated at the symmetric weight pair $(\alpha,\beta) = (\tfrac{1}{2}, \tfrac{1}{2})$ and certified over $\Q$ in \nolinkurl{verify/verify_zero_float.py} using Toeplitz base \eqref{eq:toeplitz-base} with $\eta = 10^{-3}$ and $(k-2)$-fold lift $\mathcal{L}_{10^{-6}}$ ($k \ge 3$). Every witness is strictly $\TP_{s-1}$ with $\det A_{[1,s],[1,s]} < 0$.}
 \label{tab:sharp-witnesses}
 \small
 \begin{tabular}{@{}ccccccc@{}}
@@ -666,7 +682,7 @@ $(3,4,5)$ & $3$ & $71/100$ & $1.983731388$ & $2.000000000$ & $0.9837323882$ & $1
 
 \begin{table}[htbp]
 \centering
-\caption{Exact-rational unweighted obstruction witnesses ($(\alpha,\beta)=(0,0)$, Theorem~\ref{thm:obstruction}) certified over $\Q$ in \texttt{verify/verify\_zero\_float.py}. For $k = 3$, the $4 \times 4$ matrix is defined via \eqref{eq:from-R1} from $\rho_{1,1} = \rho_{3,3} = 1 + 1/K$, $\rho_{2,2} = q_0$, $\rho_{1,2} = \rho_{2,1} = \rho_{2,3} = \rho_{3,2} = 2$, and $\rho_{1,3} = \rho_{3,1} = 1 + 1/\tau_0$; higher orders $k \in \{4,5\}$ apply positive power-of-$10$ scalar normalization (preserving all cross-ratios and minor signs) followed by $\mathcal{L}_{10^{-9}}$. Every witness is strictly $\TP_k$, has $M^{(k-1)}(A)$ strictly $\TP$, and satisfies $\det(A) < 0$.}
+\caption{Exact-rational unweighted obstruction witnesses ($(\alpha,\beta)=(0,0)$, Theorem~\ref{thm:obstruction}) certified over $\Q$ in \nolinkurl{verify/verify_zero_float.py}. This table uses a simplified rational parameterization tailored to $(\alpha,\beta) = (0,0)$ (setting $\rho_{1,1} = \rho_{3,3} = 1 + 1/K$, $\rho_{2,2} = q_0$, $\rho_{1,2} = \rho_{2,1} = \rho_{2,3} = \rho_{3,2} = 2$, and $\rho_{1,3} = \rho_{3,1} = 1 + 1/\tau_0$, avoiding the general-exponent square-root tuning of Case~1 in Section~\ref{sec:obstruction}); higher orders $k \in \{4,5\}$ apply positive power-of-$10$ scalar normalization (preserving all cross-ratios and minor signs) followed by $\mathcal{L}_{10^{-9}}$. Every witness is strictly $\TP_k$, has $M^{(k-1)}(A)$ strictly $\TP$, and satisfies $\det(A) < 0$.}
 \label{tab:obs-witnesses}
 \small
 \begin{tabular}{@{}cccccc@{}}
@@ -682,6 +698,21 @@ $(5,6)$ & $100$ & 2-step lift ($\varepsilon = 10^{-9}$) & $159.9960000\dots$ & Y
 \end{tabular}
 \end{table}
 
+\section{Lean~4.36.0 Formal Signatures}\label{app:lean-sigs}
+
+To make the correspondence in Table~\ref{tab:lean-map} directly auditable from this manuscript, we summarize the exact formal signatures proved in \nolinkurl{lean/HigherOrderKV.lean} (compiled under Lean~4.36.0 with \texttt{-DwarningAsError=true} and audited by \nolinkurl{lean/AuditAxioms.lean} with standard axioms subset of $\{\texttt{propext}, \texttt{Quot.sound}\}$).
+
+\begin{itemize}\raggedright
+\item \texttt{class OrderedField (F : Type)} axiomatizes a linearly ordered field $(F, 0, 1, +, -, \cdot, (\cdot)^{-1}, <)$ with standard field axioms (\texttt{add\_assoc}, \texttt{add\_comm}, \texttt{zero\_add}, \texttt{add\_left\_neg}, \texttt{mul\_assoc}, \texttt{mul\_comm}, \texttt{one\_mul}, \texttt{left\_distrib}, \texttt{mul\_inv\_cancel}) and order axioms (\texttt{zero\_lt\_one}, \texttt{lt\_trans}, \texttt{lt\_irrefl}, \texttt{lt\_trichotomy}, \texttt{add\_lt\_add\_left}, \texttt{mul\_pos}). Consistency is certified by \texttt{RatQ.instOrderedField} over \texttt{RatQ := Quot RawRat.equiv}.
+\item \texttt{OF.cassini\_identity} ($[$\texttt{OrderedField F}$]$, $c : F$, $m : \N$): proves $(\operatorname{chebU} c\,(m+1))^2 - 1 = (\operatorname{chebU} c\,m)\cdot (\operatorname{chebU} c\,(m+2))$, where $\operatorname{chebU} c\,0 = 1$, $\operatorname{chebU} c\,1 = c$, and $\operatorname{chebU} c\,(m+2) = c\cdot \operatorname{chebU} c\,(m+1) - \operatorname{chebU} c\,m$.
+\item \texttt{OF.form2\_implies\_form1} ($[$\texttt{OrderedField F}$]$, $r, g, \mu : F$): if $1 \le g$ and $(1 + \mu)g \le r$, then $1 + \mu g \le r$.
+\item \texttt{OF.gauge\_cancellation\_grid} ($[$\texttt{OrderedField F}$]$, $p_A, p_B : \N \to \N \to F$): with $g_m(i,j) := \operatorname{gaugeFactor} p_A\,p_B\,m\,i\,j := p_A(i,j)\cdot p_B(i+m,j+m)$, if $p_A > 0$, $p_B > 0$, and $m \ge 1$, then $(g_m(i,j)\cdot g_m(i+1,j+1)) / g_{m-1}(i+1,j+1) = g_{m+1}(i,j)$.
+\item \texttt{OF.octahedron\_gauge\_reduction} ($[$\texttt{OrderedField F}$]$): if $g_1, g_2 \ge 1$, $g_{\mathrm{prev}} > 0$, $g_{\mathrm{next}} = g_1 g_2 / g_{\mathrm{prev}}$, $R_1 > g_1$, $R_2 > g_2$, $R_{\mathrm{prev}} > 0$, and $R_{\mathrm{next}} > (R_1 - 1)(R_2 - 1)/R_{\mathrm{prev}}$, then $R_{\mathrm{next}}/g_{\mathrm{next}} > ((R_1/g_1) - 1)((R_2/g_2) - 1)/(R_{\mathrm{prev}}/g_{\mathrm{prev}})$.
+\item \texttt{OF.theorem1\_algebraic\_engine} ($[$\texttt{OrderedField F}$]$, $L : \N$, $c : F$, $p_A, p_B : \N \to \N \to F$, $R : \N \to \N \to \N \to F$): assuming $c > 1$, $\operatorname{chebU} c\,m > 0$ ($m+1 \le L$), $\operatorname{chebU} c\,m > 1$ ($1 \le m \le L-2$), $p_A, p_B > 0$, $g_m(i,j) \ge 1$ ($m \ge 1$), Form~(I) $R_1(i,j) \ge 1 + (\operatorname{chebU} c\,2)\cdot g_1(i,j)$, the level-$2$ raw octahedron inequality $R_2(i,j) > (R_1(i,j)-1)(R_1(i+1,j+1)-1)/g_0(i+1,j+1)$, and the higher-level raw octahedron inequalities $R_{m+1}(i,j) > (R_m(i,j)-1)(R_m(i+1,j+1)-1)/R_{m-1}(i+1,j+1)$ ($2 \le m \le L-2$), proves $R_m(i,j) > (\operatorname{chebU} c\,m)^2 \cdot g_m(i,j)$ for all $2 \le m \le L-1$ and all $i, j \in \N$. (Although indexed on $\N^2$ for notational simplicity, each step at $(m+1,i,j)$ accesses only $(m,i,j)$, $(m,i+1,j+1)$, and $(m-1,i+1,j+1)$, so every finite $p \times q$ matrix satisfying the hypotheses on valid contiguous indices embeds into $\N^2$ by extending out-of-range values recursively large.)
+\item \texttt{desnanot\_jacobi\_3x3}, \texttt{lift\_det\_2\_to\_3}, \texttt{det4\_neg\_of\_3x3\_minor\_gap}: universal integer identities for $3 \times 3$ Desnanot-Jacobi, $2 \times 2 \to 3 \times 3$ lift determinant scaling, and $4 \times 4$ negativity from $m_{11}m_{22} < m_{12}m_{21}$.
+\item \texttt{sharpness\_k3\_n4\_witness}, \texttt{obstruction\_4x4\_lambda100\_witness}, and \texttt{boundary\_s\_eq\_k\_nonstrict\_witness}: kernel-checked integer matrices via \texttt{decide} certifying the $(k,s,n)=(3,4,4)$ sharpness witness at $(\tfrac{1}{2},\tfrac{1}{2})$ (squared Form~II $> (198/100)^2$ and Form~I $> (98/100)^2$), the $4 \times 4$ $\Lambda = 100$ Dodgson-$\TP$ obstruction witness, and the $3 \times 3$ boundary zero-determinant witness $A_{\mathrm{bdry}}$.
+\end{itemize}
+
 \begin{thebibliography}{99}
 
 \bibitem{AIMTotalPos2023}
@@ -691,10 +722,20 @@ Problem~1.65 (contributed by C.~R.~Johnson and S.~Karp),
 workshop held July 24 to 28, 2023,
 \url{http://aimpl.org/totalpos}.
 
+\bibitem{AissenSchoenbergWhitney1952}
+M.~Aissen, I.~J.~Schoenberg, and A.~M.~Whitney,
+\emph{On the generating functions of totally positive sequences. I},
+J.\ Analyse Math.\ \textbf{2} (1952), pp.~93 to 103.
+
 \bibitem{CravenCsordas1995}
 T.~Craven and G.~Csordas,
 \emph{Complex zero decreasing sequences},
 Methods Appl.\ Anal.\ \textbf{2} (1995), pp.~420 to 441.
+
+\bibitem{CravenCsordas1998}
+T.~Craven and G.~Csordas,
+\emph{A sufficient condition for strict total positivity of a matrix},
+Linear and Multilinear Algebra \textbf{45} (1998), pp.~19 to 34.
 
 \bibitem{CravenCsordas2004}
 T.~Craven and G.~Csordas,
@@ -706,6 +747,11 @@ Adv.\ Complex Anal.\ Appl.\ \textbf{3}, Kluwer, Boston, 2004, pp.~131 to 166.
 D.~K.~Dimitrov and J.~M.~Pe\~{n}a,
 \emph{Almost strict total positivity and a class of Hurwitz polynomials},
 J.\ Approx.\ Theory \textbf{132} (2005), pp.~212 to 223.
+
+\bibitem{Edrei1952}
+A.~Edrei,
+\emph{On the generating functions of totally positive sequences. II},
+J.\ Analyse Math.\ \textbf{2} (1952), pp.~104 to 109.
 
 \bibitem{FallatGuptaJohnson2024}
 S.~Fallat, H.~Gupta, and C.~R.~Johnson,
@@ -722,6 +768,16 @@ M.~Fekete and G.~P\'{o}lya,
 \emph{\"{U}ber ein Problem von Laguerre},
 Rend.\ Circ.\ Mat.\ Palermo \textbf{34} (1912), pp.~89 to 120.
 
+\bibitem{FominZelevinsky2002}
+S.~Fomin and A.~Zelevinsky,
+\emph{The Laurent phenomenon},
+Adv.\ in Appl.\ Math.\ \textbf{28} (2002), pp.~119 to 144.
+
+\bibitem{GascaPena1992}
+M.~Gasca and J.~M.~Pe\~{n}a,
+\emph{Total positivity and Neville elimination},
+Linear Algebra Appl.\ \textbf{165} (1992), pp.~25 to 44.
+
 \bibitem{Hutchinson1923}
 J.~I.~Hutchinson,
 \emph{On a remarkable class of entire functions},
@@ -736,6 +792,16 @@ Linear Algebra Appl.\ \textbf{416} (2006), pp.~1083 to 1097.
 A.~Pinkus,
 \emph{Totally Positive Matrices},
 Cambridge Tracts in Mathematics \textbf{181}, Cambridge University Press, Cambridge, 2010.
+
+\bibitem{RobbinsRumsey1986}
+D.~P.~Robbins and H.~Rumsey, Jr.,
+\emph{Determinants and alternating-sign matrices},
+Adv.\ in Math.\ \textbf{62} (1986), pp.~169 to 184.
+
+\bibitem{Speyer2007}
+D.~E.~Speyer,
+\emph{Perfect matchings and the octahedron recurrence},
+J.\ Algebraic Combin.\ \textbf{25} (2007), pp.~309 to 348.
 
 \end{thebibliography}
 
