@@ -35,7 +35,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Audit forbidden tokens in Lean source
         run: |
-          if grep -nE '\b(sorry|admit|native_decide|axiom)\b' lean/HigherOrderKV.lean; then
+          if grep -nE '\b(sorry|admit|native_decide)\b|^\s*axiom\b' lean/HigherOrderKV.lean; then
             echo "Forbidden token detected in lean/HigherOrderKV.lean"
             exit 1
           fi

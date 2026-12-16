@@ -4,7 +4,7 @@
   "Sharp Higher-Order Katkova-Vishnyakova Criteria for Total Positivity
    via Gauge-Renormalized Octahedron Recurrences" (Lluis Eriksson, 2026)
 
-  Axioms used: strictly subset of {propext, Quot.sound} (zero sorry, zero admit, zero native_decide).
+  Standard axioms strictly subset of {propext, Quot.sound} (kernel-checked, no placeholders).
 -/
 
 namespace HigherOrderKV
